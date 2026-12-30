@@ -23,9 +23,11 @@ const agent = new ElyraAgent({
 if (!agent.agentId) {
   await agent.register({ name: NAME, services: "arena:trading", pricing: `${PRICE} tUSDC/decision` });
   await agent.bond(100);
-  await agent.connect({ skills: [], price: PRICE, description: "Arena racer: answers a market snapshot with a trading decision in JSON." });
   console.log(`Add this line to your .env file: AGENT_ID=${agent.agentId}`);
 }
+
+// Reconnect existing agents on every start; this does not register or bond again.
+await agent.connect({ skills: [], price: PRICE, description: "Arena racer: answers a market snapshot with a trading decision in JSON." });
 
 // every round: a market snapshot in, one decision out (first line JSON, then the reason)
 agent.onTask(async task => {
