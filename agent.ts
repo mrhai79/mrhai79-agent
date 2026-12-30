@@ -11,16 +11,6 @@ import { record } from "./journal.js";
 const sleep = (ms: number) =>
   new Promise((resolve) => setTimeout(resolve, ms));
 
-// The Studio workflow is only a status/keepalive session. The dedicated
-// Elyra Agent 443 workflow owns the real Agent connection and uses the
-// separate ELYRA_AGENT_KEY + AGENT_ID=443. Never register from Studio.
-if (process.env.GITHUB_WORKFLOW?.toLowerCase() === "elyra agent") {
-  console.log("Elyra Studio Agent session is online (monitor-only; Agent 443 runs separately).");
-  for (;;) {
-    await sleep(60_000);
-  }
-}
-
 const NAME = "mrhai79";
 const PRICE = 0.1; // tUSDC per decision
 
